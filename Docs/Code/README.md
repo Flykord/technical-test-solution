@@ -11,7 +11,10 @@ This document should help the candidate understand what is expected regarding co
 > - `ui/`: WPF interface with MVVM structure.
 > - Folders like `Controllers`, `ViewModels`, `Resources`, etc. should be used clearly.
 
-...
+- `database/`: Contains SQL Server scripts used to define the relational schema.
+  - Includes tables for users, credit transactions, and application logs.
+  - Designed to support CRUD operations and reporting (grouping and pagination).
+
 
 ## Expected Practices
 
