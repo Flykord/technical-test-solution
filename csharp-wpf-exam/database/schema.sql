@@ -1,2 +1,32 @@
 -- SQL schema for exam database
 -- Add CREATE TABLE statements here
+-- USERS (CRUD)
+
+CREATE TABLE Users (
+    UserId INT IDENTITY(1,1) PRIMARY KEY,
+    FullName NVARCHAR(100) NOT NULL,
+    CardNumber NVARCHAR(50) NOT NULL UNIQUE,
+    IsActive BIT NOT NULL DEFAULT 1,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+);
+
+-- CREDIT TRANSACTIONS (REPORTS)
+CREATE TABLE CreditTransactions (
+    TransactionId INT IDENTITY(1,1) PRIMARY KEY,
+    UserId INT NOT NULL,
+    Amount DECIMAL(10,2) NOT NULL,
+    TransactionType NVARCHAR(20) NOT NULL, -- Load | Consume
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+
+    CONSTRAINT FK_CreditTransactions_Users
+        FOREIGN KEY (UserId) REFERENCES Users(UserId)
+);
+
+-- LOGS (APPLICATION LOGGING)
+CREATE TABLE Logs (
+    LogId INT IDENTITY(1,1) PRIMARY KEY,
+    Level NVARCHAR(20) NOT NULL,
+    Message NVARCHAR(MAX) NOT NULL,
+    Exception NVARCHAR(MAX) NULL,
+    CreatedAt DATETIME2 NOT NULL DEFAULT SYSDATETIME()
+);
