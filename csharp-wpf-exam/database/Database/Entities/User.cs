@@ -6,7 +6,14 @@ using System.Threading.Tasks;
 
 namespace Database.Entities
 {
-    internal class User
+    public class User
     {
+        public int Id { get; set; }
+        public string Fullname { get; set; } = string.Empty;
+        public string CardNumber { get; set; } = string.Empty;
+        public bool IsActive {  get; set; }
+        public DateTime CreatedAt { get; set; }
+
+        public ICollection<CreditTransaction> CreditTransactions { get; set; } = new List<CreditTransaction>();
     }
 }

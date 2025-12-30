@@ -6,7 +6,12 @@ using System.Threading.Tasks;
 
 namespace Database.Entities
 {
-    internal class Log
+    public class Log
     {
+        public int LogId { get; set; }
+        public string Level { get; set; } = string.Empty; 
+        public string Message { get; set; } = string.Empty;
+        public string Exception {  get; set; } = string.Empty;
+        public DateTime CreatedAt { get; set; }
     }
 }

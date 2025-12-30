@@ -1,0 +1,14 @@
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.csproj.AssemblyReference.cache
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.AssemblyInfoInputs.cache
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.AssemblyInfo.cs
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.csproj.CoreCompileInputs.cache
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\bin\Debug\net8.0\Database.deps.json
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\bin\Debug\net8.0\Database.runtimeconfig.json
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\bin\Debug\net8.0\Database.dll
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\bin\Debug\net8.0\Database.pdb
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.dll
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\refint\Database.dll
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.pdb
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\Database.genruntimeconfig.cache
+C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\obj\Debug\net8.0\ref\Database.dll
