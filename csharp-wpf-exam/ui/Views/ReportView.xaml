@@ -1,0 +1,92 @@
+﻿<UserControl x:Class="ui.Views.ReportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ui.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ================= FILTERS ================= -->
+        <Border Padding="12" CornerRadius="6" BorderBrush="#DDD" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Vertical" Margin="0,0,12,0">
+                    <TextBlock Text="From date"/>
+                    <DatePicker SelectedDate="{Binding FromDate}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock Text="To date"/>
+                    <DatePicker SelectedDate="{Binding ToDate}" />
+                </StackPanel>
+
+                <StackPanel Orientation="Vertical" Grid.Column="2" Margin="0,0,12,0">
+                    <TextBlock Text="User ID (optional)"/>
+                    <TextBox Width="100" Text="{Binding UserId, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <Button Grid.Column="3" Content="Load report"
+                        VerticalAlignment="Bottom"
+                        Padding="12,6"
+                        Command="{Binding LoadTransactionsCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- ================= TABLE ================= -->
+        <DataGrid Grid.Row="1"
+                  Margin="0,12,0,12"
+                  ItemsSource="{Binding Transactions}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  CanUserAddRows="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Transaction ID" Binding="{Binding TransactionId}" Width="100"/>
+                <DataGridTextColumn Header="User ID" Binding="{Binding UserId}" Width="80"/>
+                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat=C}" Width="120"/>
+                <DataGridTextColumn Header="Type" Binding="{Binding TransactionType}" Width="120"/>
+                <DataGridTextColumn Header="Date" Binding="{Binding CreatedAt, StringFormat=yyyy-MM-dd HH:mm}" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- ================= FOOTER / TOTALS ================= -->
+        <Border Grid.Row="2" Padding="12" CornerRadius="6" BorderBrush="#DDD" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Previous" Margin="0,0,8,0" Width="80" Command="{Binding PreviousPageCommand}" />
+                    <Button Content="Next" Width="80" Command="{Binding NextPageCommand}" />
+                    <TextBlock Text="{Binding CurrentPage, StringFormat= Page {0}}" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Vertical" Margin="12,0">
+                    <TextBlock Text="Total Withdrawals"/>
+                    <TextBlock Text="{Binding TotalWithdrawals, StringFormat=C}" FontWeight="Bold"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Vertical">
+                    <TextBlock Text="Total Deposits"/>
+                    <TextBlock Text="{Binding TotalDeposits, StringFormat=C}" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

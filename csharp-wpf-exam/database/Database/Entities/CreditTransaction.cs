@@ -13,7 +13,6 @@ namespace Database.Entities
         public decimal Amount { get; set; }
         public string TransactionType {  get; set; } = string.Empty;
         public DateTime CreatedAt { get; set; } = DateTime.Now;
-
         public User? User { get; set; }
     }
 }

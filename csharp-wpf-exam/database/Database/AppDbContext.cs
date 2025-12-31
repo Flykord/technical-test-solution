@@ -14,13 +14,18 @@ namespace Database
         public DbSet<CreditTransaction> CreditTransactions { get; set; } = null!;
         public DbSet<Log> Logs { get; set; } = null!;
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        { 
-            optionsBuilder.UseSqlServer("Server=.;Database=TechnicalTestDB;Trusted_Connection=True;");
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+        {
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<CreditTransaction>()
+                            .HasKey(t => t.TransactionId);
+            modelBuilder.Entity<User>()
+                            .HasKey(t => t.UserId);
+
             modelBuilder.Entity<User>()
                 .HasMany(u => u.CreditTransactions)
                 .WithOne(t => t.User)

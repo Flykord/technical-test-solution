@@ -7,7 +7,6 @@ namespace ui
         public MainWindow()
         {
             InitializeComponent();
-            DataContext = new ViewModels.MainWindowViewModel();
         }
     }
 }

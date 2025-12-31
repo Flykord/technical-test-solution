@@ -1,0 +1,591 @@
+2025-12-30 13:35:38,278 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:35:39,702 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:35:40,392 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:35:41,934 ERROR Database.Entities.User - Error fetching User: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:a3359691-b68c-4b0c-b0b5-47ec22d29f47
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+2025-12-30 13:35:42,121 ERROR Database.Entities.CreditTransaction - Error fetching CreditTransaction: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:a3359691-b68c-4b0c-b0b5-47ec22d29f47
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+2025-12-30 13:35:42,285 ERROR ui.App - Error loading users
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:a3359691-b68c-4b0c-b0b5-47ec22d29f47
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+   at ui.ViewModels.UserViewModel.LoadUsers() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 62
+2025-12-30 13:36:02,525 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:36:03,967 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:36:04,483 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:36:05,955 ERROR Database.Entities.User - Error fetching User: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:825625a9-4b1f-4933-a296-57031814244a
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+2025-12-30 13:36:06,144 ERROR Database.Entities.CreditTransaction - Error fetching CreditTransaction: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:825625a9-4b1f-4933-a296-57031814244a
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+2025-12-30 13:36:06,282 ERROR ui.App - Error loading users
+System.InvalidOperationException: An exception has been raised that is likely due to a transient failure. Consider enabling transient error resiliency by adding 'EnableRetryOnFailure' to the 'UseSqlServer' call.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open database "TechnicalTestDB" requested by the login. The login failed.
+Login failed for user 'NA\vazquezd'.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean ignoreSniOpenTimeout, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, DbConnectionPool pool)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, Object poolGroupProviderInfo, DbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(DbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.ProviderBase.DbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+ClientConnectionId:825625a9-4b1f-4933-a296-57031814244a
+Error Number:4060,State:1,Class:11
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+   at ui.ViewModels.UserViewModel.LoadUsers() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 62
+2025-12-30 13:40:14,653 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:40:16,051 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:40:16,608 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:40:17,972 ERROR Database.Entities.User - Error fetching User: Invalid column name 'Id'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+ClientConnectionId:f4c54d95-4c62-49f2-987b-c0dd5cfc4e64
+Error Number:207,State:1,Class:16
+2025-12-30 13:40:27,389 ERROR ui.App - Error loading users
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+   at ui.ViewModels.UserViewModel.LoadUsers() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 62
+ClientConnectionId:f4c54d95-4c62-49f2-987b-c0dd5cfc4e64
+Error Number:207,State:1,Class:16
+2025-12-30 13:40:50,965 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:40:52,263 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:40:52,877 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:40:54,243 ERROR Database.Entities.User - Error fetching User: Invalid column name 'Id'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+ClientConnectionId:61ac1d07-0038-4672-90e6-749de27b4cc6
+Error Number:207,State:1,Class:16
+2025-12-30 13:40:54,489 ERROR ui.App - Error loading users
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+   at ui.ViewModels.UserViewModel.LoadUsers() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 62
+ClientConnectionId:61ac1d07-0038-4672-90e6-749de27b4cc6
+Error Number:207,State:1,Class:16
+2025-12-30 13:41:24,325 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:41:25,654 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:41:26,151 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:41:27,660 ERROR Database.Entities.User - Error fetching User: Invalid column name 'Id'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+ClientConnectionId:1ba9e983-0a62-444f-bf1b-f79b13acd77a
+Error Number:207,State:1,Class:16
+2025-12-30 13:41:27,944 ERROR ui.App - Error loading users
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+   at ui.ViewModels.UserViewModel.LoadUsers() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 62
+ClientConnectionId:1ba9e983-0a62-444f-bf1b-f79b13acd77a
+Error Number:207,State:1,Class:16
+2025-12-30 13:42:47,538 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:42:53,713 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:42:55,634 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:42:57,218 ERROR Database.Entities.User - Error fetching User: Invalid column name 'Id'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid column name 'Id'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__211_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.EntityFrameworkQueryableExtensions.ToListAsync[TSource](IQueryable`1 source, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.GetAllAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 28
+ClientConnectionId:8b2b84a5-3fb5-4d63-8a3c-f405956f18cf
+Error Number:207,State:1,Class:16
+2025-12-30 13:43:57,713 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:43:59,174 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:43:59,644 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:44:19,164 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:44:20,370 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:44:20,819 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:51:09,126 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:51:09,805 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:51:09,805 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:52:08,122 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:52:08,744 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:52:08,745 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:53:22,409 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:53:22,410 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:53:32,773 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:53:32,773 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 13:53:42,229 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 13:53:42,999 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 13:53:43,000 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:39:50,661 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 19:39:51,473 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 19:39:51,474 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:41:08,823 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 19:41:09,645 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 19:41:09,645 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:41:48,407 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 19:41:49,513 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 19:41:49,514 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:42:32,448 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 19:42:33,175 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 19:42:33,175 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:43:28,033 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 19:43:28,033 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 19:47:53,578 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 19:47:54,479 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 19:47:54,479 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:24:07,460 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:24:08,373 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:24:08,373 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:24:40,479 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:24:40,479 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:24:59,661 INFO  Database.Entities.User - Adding new User.
+2025-12-30 20:25:01,292 ERROR Database.Entities.User - Error adding User: An error occurred while saving the entity changes. See the inner exception for details.
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert the value NULL into column 'FullName', table 'TechnicalTestDb.dbo.Users'; column does not allow nulls. INSERT fails.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+ClientConnectionId:1aab4727-f747-4f96-9f20-0568f0c3226c
+Error Number:515,State:2,Class:16
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.AddAsync(T entity) in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 57
+2025-12-30 20:25:01,634 ERROR ui.App - Error adding user
+Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+ ---> Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot insert the value NULL into column 'FullName', table 'TechnicalTestDb.dbo.Users'; column does not allow nulls. INSERT fails.
+   at Microsoft.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryHasMoreRows(Boolean& moreRows)
+   at Microsoft.Data.SqlClient.SqlDataReader.TryReadInternal(Boolean setTimeout, Boolean& more)
+   at Microsoft.Data.SqlClient.SqlDataReader.ReadAsyncExecute(Task task, Object state)
+   at Microsoft.Data.SqlClient.SqlDataReader.InvokeAsyncCall[T](SqlDataReaderBaseAsyncCallContext`1 context)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+ClientConnectionId:1aab4727-f747-4f96-9f20-0568f0c3226c
+Error Number:515,State:2,Class:16
+   --- End of inner exception stack trace ---
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeResultSetAsync(Int32 startCommandIndex, RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.AffectedCountModificationCommandBatch.ConsumeAsync(RelationalDataReader reader, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Update.Internal.SqlServerModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+   at Database.Repositories.GenericRepository`1.AddAsync(T entity) in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\database\Database\Repositories\GenericRepository.cs:line 57
+   at ui.ViewModels.UserViewModel.AddUserAsync() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 109
+   at ui.ViewModels.UserViewModel.AddUser() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 88
+2025-12-30 20:26:23,665 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:26:24,386 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:26:24,386 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:26:48,812 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:26:48,812 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:27:07,049 INFO  Database.Entities.User - Adding new User.
+2025-12-30 20:27:07,171 INFO  ui.App - Added user: Miguel Angel
+2025-12-30 20:29:24,096 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:29:25,375 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:29:25,376 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:29:52,466 INFO  Database.Entities.User - Adding new User.
+2025-12-30 20:29:52,588 INFO  ui.App - Added user: Ivan Martinez
+2025-12-30 20:31:34,317 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:31:35,027 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:31:35,027 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:32:35,290 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:32:36,163 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:32:36,163 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:33:49,905 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:33:50,822 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:33:50,828 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:34:18,921 INFO  Database.Entities.User - Deleting User.
+2025-12-30 20:35:18,174 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:35:18,917 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:35:18,918 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:38:00,080 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:38:00,763 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:38:00,763 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:40:10,539 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:40:11,156 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:40:11,156 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:40:31,382 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:40:31,382 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:40:33,561 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:40:33,561 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:40:36,363 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:40:36,363 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:07,625 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:07,625 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:10,921 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:10,921 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:13,668 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:13,668 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:14,845 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:14,845 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:15,022 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:15,022 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:15,191 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:15,191 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:15,346 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:15,346 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:15,501 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:15,501 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:15,678 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:15,678 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:16,080 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:16,080 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:16,250 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:16,250 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:16,426 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:16,426 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:41,517 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:43:42,311 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:43:42,312 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:43:57,576 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=31/12/2025 12:00:00 a. m.
+2025-12-30 20:43:57,576 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:44:33,352 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:44:34,065 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:44:34,066 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:45:01,845 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:45:01,845 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:46:35,476 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:46:36,188 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:46:36,196 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:49:04,070 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 20:49:04,991 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 20:49:04,991 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 20:49:22,879 INFO  Database.Entities.User - Updating User.
+2025-12-30 20:49:22,990 INFO  ui.App - User updated: Ivan Martinez
+2025-12-30 20:49:22,990 INFO  ui.App - Updated user: Ivan Martinez
+2025-12-30 21:03:43,858 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 21:03:45,044 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:03:45,045 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 21:03:58,880 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:03:58,880 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 21:06:25,603 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:06:25,603 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 21:06:28,018 INFO  ui.App - Loading credit transactions. Page=2, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:06:28,018 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 21:06:28,969 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:06:28,969 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 21:06:34,567 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 21:06:34,568 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:39:47,509 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:39:48,563 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:39:48,563 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:43:05,172 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:43:05,173 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:43:09,354 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:43:09,354 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:43:17,348 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:43:17,348 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:47:11,006 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:47:11,766 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:47:11,766 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:47:39,054 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:47:39,055 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:47:49,380 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:47:49,380 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:48:40,327 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:48:40,907 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:48:40,907 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:48:52,434 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:48:52,435 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:01,485 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:01,486 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:06,000 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:06,000 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:14,097 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:50:14,839 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:14,839 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:31,399 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:31,400 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:36,804 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:36,804 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:41,020 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:41,020 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:46,869 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:46,869 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:50:57,346 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:50:57,346 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:51:09,909 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:51:09,909 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:51:14,070 INFO  ui.App - Loading credit transactions. Page=1, From=01/09/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:51:14,070 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:57:32,881 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:58:23,507 INFO  Database.Entities.User - Fetching all User records.
+2025-12-30 22:58:24,373 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:58:24,374 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:58:41,019 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:58:41,019 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 22:59:12,286 INFO  ui.App - Loading credit transactions. Page=1, From=23/12/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 22:59:12,286 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 23:00:05,142 INFO  ui.App - Loading credit transactions. Page=1, From=01/10/2025 12:00:00 a. m., To=30/12/2025 12:00:00 a. m.
+2025-12-30 23:00:05,142 INFO  Database.Entities.CreditTransaction - Fetching all CreditTransaction records.
+2025-12-30 23:01:11,861 ERROR ui.App - Error deleting user
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at ui.ViewModels.UserViewModel.UpdateUser() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 181
+2025-12-30 23:01:25,905 ERROR ui.App - Error deleting user
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at ui.ViewModels.UserViewModel.UpdateUser() in C:\Users\vazquezd\Desktop\WPF Project\csharp-wpf-exam\csharp-wpf-exam\ui\ViewModels\UserViewModel.cs:line 181
