@@ -17,7 +17,6 @@ namespace ui.ViewModels
         public bool CanExecute(object parameter) => _canExecute == null || _canExecute();
 
         public void Execute(object parameter) => _execute();
-
         public event EventHandler CanExecuteChanged
         {
             add => CommandManager.RequerySuggested += value;

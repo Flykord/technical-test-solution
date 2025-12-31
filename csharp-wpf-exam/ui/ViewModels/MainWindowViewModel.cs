@@ -54,9 +54,18 @@ namespace ui.ViewModels
             SetUserMenu();
         });
 
+        public RelayCommand ShowReportMenuCommand => new RelayCommand(() =>
+        {
+            SetReportMenu();
+        });
         private void SetUserMenu()
         {
             SelectedSubMenu = _userViewModel;
+        }
+
+        private void SetReportMenu()
+        {
+            SelectedSubMenu = _reportViewModel;
         }
     }
 
